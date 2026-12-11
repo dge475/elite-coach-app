@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d16">
+<title>Elite Coach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topo">
+  <h1>Elite Coach</h1>
+  <p id="quem">Nenhum plano aberto</p>
+</header>
+
+<main>
+  <section id="tela-inicio" class="tela">
+    <div class="cartao">
+      <h2>Abrir plano</h2>
+      <p>Escolha o arquivo <b>EliteCoachAI_…_Biomecanica.html</b> que o treinador enviou. O plano, as cargas e o histórico ficam só neste celular.</p>
+      <label class="botao principal">Escolher arquivo<input type="file" id="arquivo" accept=".html,text/html" hidden></label>
+      <p id="aviso" class="aviso" hidden></p>
+    </div>
+  </section>
+
+  <section id="tela-treinos" class="tela" hidden>
+    <nav class="abas" id="abas"></nav>
+    <div id="lista"></div>
+    <div class="acoes">
+      <button type="button" class="botao" id="ver-execucao">Ver execução e 3D</button>
+      <button type="button" class="botao" id="ir-historico">Histórico</button>
+      <button type="button" class="botao" id="enviar">Enviar ao treinador</button>
+      <label class="botao">Trocar plano<input type="file" id="arquivo2" accept=".html,text/html" hidden></label>
+    </div>
+  </section>
+
+  <section id="tela-historico" class="tela" hidden>
+    <button type="button" class="voltar" data-ir="treinos">← Voltar</button>
+    <h2>Histórico</h2>
+    <label>Exercício <select id="hist-ex"></select></label>
+    <div id="grafico"></div>
+    <ol id="hist-lista" class="hist"></ol>
+  </section>
+</main>
+
+<div id="cronometro" class="cronometro" hidden>
+  <span>Descanso</span><b id="crono-tempo">0:00</b>
+  <button type="button" id="crono-mais">+15 s</button>
+  <button type="button" id="crono-parar">Parar</button>
+</div>
+
+<footer class="rodape">Elite Coach AI · funciona sem internet depois de aberto</footer>
+<script src="app.js"></script>
+</body>
+</html>

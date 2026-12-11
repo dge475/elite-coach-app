@@ -1,0 +1,40 @@
+:root{--fundo:#0d0d16;--cartao:#171724;--borda:#2C2C3C;--texto:#E8E4DC;--fraco:#9a96a8;--cor:#7B3FE4;--ok:#2FA36B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.topo{padding:18px 16px 8px}
+.topo h1{margin:0;font-size:22px}
+.topo p{margin:2px 0 0;color:var(--fraco);font-size:14px}
+main{padding:0 12px;max-width:720px;margin:0 auto}
+h2{font-size:18px;margin:10px 0}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:14px;margin:10px 0}
+.botao{display:inline-block;background:#1E1E2C;color:var(--texto);border:1px solid var(--borda);border-radius:999px;
+  padding:10px 16px;font:inherit;cursor:pointer;text-align:center}
+.botao.principal{background:var(--cor);border-color:var(--cor);font-weight:600}
+.aviso{color:#ff9a8a}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+.abas button{flex:0 0 auto;background:#1E1E2C;color:var(--texto);border:1px solid var(--borda);border-radius:999px;
+  padding:8px 14px;font:inherit}
+.abas button[aria-pressed=true]{background:var(--cor);border-color:var(--cor)}
+.ex{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:12px;margin:10px 0}
+.ex h3{margin:0;font-size:16px}
+.ex .info{color:var(--fraco);font-size:14px;margin:2px 0 8px}
+.ex .ultima{font-size:13px;color:var(--fraco);margin:0 0 6px}
+.serie{display:grid;grid-template-columns:34px 1fr 1fr 44px;gap:6px;align-items:center;margin:4px 0}
+.serie span{color:var(--fraco);font-size:14px}
+.serie input{width:100%;background:#0f0f19;color:var(--texto);border:1px solid var(--borda);border-radius:10px;
+  padding:9px;font:inherit;text-align:center}
+.serie button{height:40px;border-radius:10px;border:1px solid var(--borda);background:#1E1E2C;color:var(--texto);font:inherit}
+.serie.feita button{background:var(--ok);border-color:var(--ok)}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.voltar{background:none;border:0;color:var(--texto);font:inherit;padding:8px 0;cursor:pointer}
+select{background:#1E1E2C;color:var(--texto);border:1px solid var(--borda);border-radius:10px;padding:8px;font:inherit;max-width:100%}
+#grafico svg{width:100%;height:auto;background:var(--cartao);border:1px solid var(--borda);border-radius:14px;margin:10px 0}
+.hist{padding-left:20px;color:var(--fraco);font-size:14px}
+.cronometro{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;
+  align-items:center;justify-content:center;background:var(--cor);border-radius:16px;padding:12px;font-size:18px;
+  box-shadow:0 6px 24px #0008}
+.cronometro b{font-size:26px;font-variant-numeric:tabular-nums}
+.cronometro button{background:#0003;color:#fff;border:0;border-radius:999px;padding:8px 12px;font:inherit;font-size:14px}
+.cronometro.fim{background:var(--ok)}
+.rodape{text-align:center;color:var(--fraco);font-size:12px;padding:20px}
