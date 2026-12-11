@@ -1,5 +1,5 @@
 // Guarda só os arquivos do app (nenhum dado de cliente) para funcionar sem internet.
-const VERSAO = 'elite-coach-v1';
+const VERSAO = 'elite-coach-v2';
 const ARQUIVOS = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'icone.svg', 'icone-192.png', 'icone-512.png'];
 
 self.addEventListener('install', e => {
