@@ -175,9 +175,10 @@ window.MapaPrioridades = (function () {
 <main id="tela"></main>
 <script>
 const CHAVE = "elite_coach_anamnese_v1";
-// E-mail que recebe as respostas. No link, #email=fulano@exemplo.com (ou ?email=) troca o destino
+// WhatsApp que recebe as respostas (55 + DDD + número). No link, #zap=55DDDNUMERO define o destino.
+// A cópia pública sai sem número (scripts/publicar_anamnese.py); sem ele, o atleta escolhe a conversa.
 const hash = new URLSearchParams(location.hash.slice(1));
-const EMAIL_TREINADOR = new URLSearchParams(location.search).get("email") || hash.get("email") || "";
+const ZAP_TREINADOR = (hash.get("zap") || "").replace(/\D/g, "");
 const guarda = (() => { try { localStorage.setItem(CHAVE + "_t", "1"); localStorage.removeItem(CHAVE + "_t"); return localStorage; }
   catch { return null; } })();   // alguns visualizadores (arquivo aberto pelo WhatsApp) bloqueiam: segue só na memória
 const R = (() => { try { return JSON.parse((guarda && guarda.getItem(CHAVE)) || "{}"); } catch { return {}; } })();
@@ -500,43 +501,31 @@ function telaFim() {
   });
   const msg = el("div", {className: "erro"});
   const txt = texto();
-  const assunto = `Anamnese — ${R.nome || "atleta"}`;
-  // Celular: mailto abre o app de e-mail. Computador: mailto costuma cair no navegador sem app configurado (Windows),
-  // então abre a tela de escrever do Gmail já preenchida e deixa as respostas copiadas para quem usa outro e-mail.
   const ua = navigator.userAgent;
   const celular = !!(navigator.userAgentData && navigator.userAgentData.mobile)
     || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const ok = t => { msg.style.color = "#8fe3a8"; msg.textContent = t; };
-  const porEmail = () => {
-    if (celular) {
-      location.href = `mailto:${EMAIL_TREINADOR}?subject=${encodeURIComponent(assunto)}` +
-        `&body=${encodeURIComponent(txt.replace(/\n/g, "\r\n"))}`;
-      return ok("Abrimos o seu e-mail com tudo preenchido: é só tocar em enviar.");
+  const copiar = async () => {
+    try { await navigator.clipboard.writeText(txt); return true; } catch { return false; }
+  };
+  const porZap = () => {
+    copiar();   // sem await: abrir o WhatsApp precisa acontecer dentro do toque
+    const url = `https://wa.me/${ZAP_TREINADOR}?text=${encodeURIComponent(txt)}`;
+    if (celular) location.href = url;
+    else {   // no computador, uma aba só
+      window.open(url, "_blank", "noopener");
+      botaoZap.disabled = true; botaoZap.textContent = "WhatsApp aberto em outra aba";
     }
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-    if (botaoEmail) { botaoEmail.disabled = true; botaoEmail.textContent = "Gmail aberto em outra aba"; }
-    window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL_TREINADOR) +
-      "&su=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(txt), "_blank", "noopener");
-    ok(`Abrimos o Gmail com tudo preenchido: é só clicar em enviar. Se você usa outro e-mail, as respostas já estão ` +
-      `copiadas: cole (Ctrl+V) numa mensagem para ${EMAIL_TREINADOR}.`);
+    ok((ZAP_TREINADOR ? "" : "Escolha a conversa com o seu treinador. ") +
+      "O WhatsApp abre com o texto pronto: é só tocar em enviar.");
   };
-  const porApp = async () => {
-    // no computador só copia: a janela de compartilhar abria a cada toque
-    if (celular && navigator.share) { try { await navigator.share({title: assunto, text: txt}); return; } catch (e) { if (e.name === "AbortError") return; } }
-    copiar();
+  const soCopiar = async () => {
+    if (await copiar()) return ok("Resumo copiado. Cole onde quiser enviar.");
+    const t = tela.querySelector("textarea") || tela.appendChild(el("textarea", {value: txt, readOnly: true}));   // uma caixa só
+    t.select(); msg.textContent = "Selecione o texto abaixo e copie.";
   };
-  const botaoEmail = EMAIL_TREINADOR ? el("button", {className: "acao", onclick: porEmail}, "Enviar por e-mail ao treinador") : null;
-  tela.append(
-    botaoEmail || el("button", {className: "acao", onclick: porApp}, celular ? "Enviar ao treinador" : "Copiar para enviar ao treinador"),
-    EMAIL_TREINADOR ? el("button", {className: "acao sec", onclick: celular ? porApp : copiar},
-      celular ? "Enviar por outro app (WhatsApp…)" : "Copiar para enviar por outro meio") : "",
-    msg);
-  async function copiar() {
-    try { await navigator.clipboard.writeText(txt); msg.style.color = "#8fe3a8"; msg.textContent = "Copiado. Cole na conversa com o seu treinador."; }
-    catch {   // uma caixa só, mesmo tocando de novo
-      const t = tela.querySelector("textarea") || tela.appendChild(el("textarea", {value: txt, readOnly: true}));
-      t.select(); msg.textContent = "Selecione o texto abaixo e copie."; }
-  }
+  const botaoZap = el("button", {className: "acao", onclick: porZap}, "Enviar por WhatsApp");
+  tela.append(botaoZap, el("button", {className: "acao sec", onclick: soCopiar}, "Copiar resumo"), msg);
 }
 
 document.getElementById("voltar").onclick = () => ir(-1);
